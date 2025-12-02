@@ -1,0 +1,260 @@
+/* puntos.css: Estilos principales para el módulo de puntos */
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: #0e1321;
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+}
+
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #fffbe7, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #fffde4, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 160px, #ffe066, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 130px 80px, #fff9b0, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #fffbe7, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 5s infinite linear;
+}
+
+@keyframes twinkle {
+    0% { background-position: 0 0; }
+    100% { background-position: -200px -200px; }
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 4px #000, 
+                inset 0 0 0 4px #000;
+    background: rgba(10, 15, 25, 0.45);
+    padding: 24px;
+    border-radius: 18px;
+    backdrop-filter: blur(2px) saturate(120%);
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+}
+
+h1, h2 {
+    text-align: center;
+    color: #f9d857;
+    text-shadow: 2px 2px #d63d2e;
+    margin-bottom: 24px;
+}
+
+.saldo {
+    font-size: 1.5rem;
+    text-align: center;
+    background: #000;
+    padding: 20px;
+    border: 4px solid #5a5a5a;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+.saldo strong {
+    color: #52f25d;
+    text-shadow: 0 0 5px #52f25d, 0 0 10px #52f25d80;
+}
+
+@keyframes glow-pulse {
+    0% {
+        text-shadow: 0 0 5px #52f25d, 0 0 10px #52f25d80;
+    }
+    50% {
+        text-shadow: 0 0 20px #52f25d, 0 0 40px #52f25d80;
+    }
+    100% {
+        text-shadow: 0 0 5px #52f25d, 0 0 10px #52f25d80;
+    }
+}
+.saldo strong, .pixel-table td .glow-points {
+    animation: glow-pulse 1.5s infinite;
+}
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pixel-select {
+    font-family: 'Press Start 2P', cursive;
+    background: #fff;
+    border: 2px solid #000;
+    padding: 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+/* Botones más pequeños para administración de premios */
+.container.tilt-card .pixel-table.historial-table .pixel-select {
+    font-size: 0.60rem !important;
+    padding: 3px 5px !important;
+}
+
+/* Estado deshabilitado para el botón Canjear */
+.pixel-select:disabled {
+    background: #888 !important;
+    color: #eee !important;
+    cursor: not-allowed !important;
+    opacity: 0.7;
+    border: 2px dashed #ccc !important;
+    box-shadow: none !important;
+}
+
+.pixel-table {
+    width: 98%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.92rem;
+}
+.pixel-table th, .pixel-table td {
+    padding: 10px;
+    border: 2px solid #5a5a5a;
+    text-align: left;
+}
+.pixel-table th {
+    background: #4a4a4a;
+    color: #f9d857;
+}
+.pixel-table td:last-child {
+    color: #52f25d;
+    font-weight: bold;
+}
+
+.pixel-table tr.top-1 {
+    background: linear-gradient(90deg, #fffbe7cc 0%, #ffe06633 100%);
+}
+.pixel-table tr.top-2 {
+    background: linear-gradient(90deg, #f4f4f4cc 0%, #c0c0c033 100%);
+}
+.pixel-table tr.top-3 {
+    background: linear-gradient(90deg, #fbeee7cc 0%, #cd7f3233 100%);
+}
+
+.nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+}
+.nav a {
+    background: #415a77;
+    color: #fff;
+    padding: 16px;
+    text-decoration: none;
+    text-align: center;
+    border: 3px solid #000;
+    box-shadow: inset -3px -3px 0px 0px #2a3a50;
+    transition: all 0.1s ease-in-out;
+    position: relative;
+}
+.nav a:hover {
+    background: #5a7a99;
+    box-shadow: inset -2px -2px 0px 0px #2a3a50;
+    transform: translateY(2px);
+}
+
+.tilt-card {
+    transition: transform 0.2s cubic-bezier(.03,.98,.52,.99), box-shadow 0.2s;
+    will-change: transform;
+    perspective: 800px;
+}
+.tilt-card:active {
+   
+}
+.tilt-card .icon {
+    font-size: 2.5rem;
+    vertical-align: middle;
+}
+
+.emoji-3d {
+    filter: drop-shadow(0 4px 8px #0008) drop-shadow(0 0 6px #fff4);
+    text-shadow: 0 2px 8px #fff8, 0 4px 16px #0006;
+    transition: filter 0.2s, text-shadow 0.2s, transform 0.2s;
+    will-change: filter, text-shadow, transform;
+}
+.emoji-3d:hover {
+    filter: drop-shadow(0 8px 16px #f9d857cc) drop-shadow(0 0 12px #fff8);
+    text-shadow: 0 4px 16px #f9d857, 0 8px 32px #fff8;
+    transform: scale(1.15) rotateZ(-3deg);
+}
+.pixel-table td {
+    vertical-align: middle;
+}
+.pixel-table.historial-table {
+    width: 98%;
+    font-size: 0.70rem;
+    margin-left: auto;
+    margin-right: auto;
+    table-layout: fixed;
+    word-break: break-word;
+}
+.pixel-table.historial-table th, .pixel-table.historial-table td {
+    padding: 16px 10px;
+}
+.pixel-table.historial-table td {
+    /* No glow para puntos en historial */
+    animation: none !important;
+    text-shadow: none !important;
+}
+
+.felicidades-anim {
+    position: fixed;
+    top: 0; left: 0; right: 0; width: 100vw;
+    height: 100vh;
+    background: rgba(10,15,25,0.85);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.5s;
+}
+.felicidades-text {
+    font-size: 2.5rem;
+    color: #f9d857;
+    text-shadow: 2px 2px #d63d2e, 0 0 16px #fffbe7;
+    margin-bottom: 30px;
+    font-family: 'Press Start 2P', cursive;
+    letter-spacing: 2px;
+    animation: popUp 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+@keyframes popUp {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+}
+.confetti {
+    position: absolute;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 10000;
+}
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    opacity: 0.85;
+    animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

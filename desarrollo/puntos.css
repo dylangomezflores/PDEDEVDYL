@@ -1,0 +1,238 @@
+/* puntos.css: Estilos para sección "desarrollo" (oscuro, moderno, sin animaciones ni fuente 8 bits) */
+
+body {
+    font-family: 'Inter', 'Segoe UI', 'Arial', sans-serif;
+    /* Paleta más suave, con tonos grises azulados */
+    background: #1a1d24;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    letter-spacing: 0.01em;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.stars {
+    display: none;
+}
+
+.container {
+    max-width: 90%;
+    margin: 40px auto;
+    border: 1px solid #3c4257; /* Borde sutil para definir el contenedor */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); /* Sombra más pronunciada */
+    /* Fondo del contenedor principal más claro que el body */
+    background: #252934;
+    padding: 38px 36px 32px;
+    border-radius: 18px;
+}
+
+h1, h2 {
+    text-align: center;
+    /* Color cian brillante para títulos */
+    color: #88ddff;
+    font-family: 'Inter', 'Segoe UI Semibold', 'Arial', sans-serif;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+.saldo {
+    font-size: 1.5rem;
+    text-align: center;
+    /* Fondo contrastante pero integrado */
+    background: #1e222b;
+    padding: 20px;
+    border: 2px solid #4a5066;
+    border-radius: 12px; /* Bordes más redondeados */
+    margin-bottom: 30px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3); /* Sombra interior */
+}
+
+.saldo strong {
+    color: #6effa1; /* Verde menta para el brillo */
+    text-shadow: 0 0 6px #6effa1, 0 0 12px rgba(110, 255, 161, 0.5);
+    animation: glow-pulse 1.8s infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% {
+        text-shadow: 0 0 6px #6effa1, 0 0 12px rgba(110, 255, 161, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 18px #6effa1, 0 0 30px rgba(110, 255, 161, 0.7);
+    }
+}
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px; /* Más espaciado */
+    margin-bottom: 25px; /* Espacio antes de la tabla */
+}
+
+.pixel-select {
+    font-family: inherit;
+    background: #2c3140; /* Fondo del select */
+    color: #88ddff;
+    border: 1.5px solid #4a5066;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.pixel-select:focus, .pixel-select:hover {
+    background: #353b4e;
+    color: #fff;
+    border-color: #88ddff;
+    box-shadow: 0 3px 10px rgba(136, 221, 255, 0.2);
+}
+
+.pixel-select:disabled {
+    background: #3a3f4c !important;
+    color: #888 !important;
+    cursor: not-allowed !important;
+    opacity: 0.6;
+    border: 1.5px dashed #666 !important;
+    box-shadow: none !important;
+}
+
+.pixel-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    font-size: 1.04rem;
+    /* Fondo de la tabla ligeramente más oscuro que el contenedor */
+    background: #2c3140;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #3c4257; /* Borde para la tabla */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.pixel-table th, .pixel-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #3c4257;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.pixel-table th {
+    /* Encabezado más claro y contrastante */
+    background: #353b4e;
+    color: #88ddff;
+    font-weight: 700;
+    border-bottom: 2.5px solid #88ddff;
+    font-size: 1.08rem;
+    letter-spacing: 0.01em;
+}
+
+.pixel-table td {
+    color: #e0e0e0;
+    font-weight: 400;
+}
+
+/* Filas intercaladas para mejor legibilidad */
+.pixel-table tr:nth-child(even) td {
+    background: #272c3a;
+}
+
+.pixel-table tr:hover td {
+    background: #3a4052 !important;
+    color: #fff;
+}
+
+.pixel-table td:last-child {
+    color: #6effa1; /* Puntos con el mismo color brillante del saldo */
+    font-weight: 600;
+}
+
+/* Estilos para el top 3 con colores más sutiles y modernos */
+.pixel-table tr.top-1 td {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.02));
+}
+.pixel-table tr.top-2 td {
+    background: linear-gradient(90deg, rgba(192, 192, 192, 0.1), rgba(192, 192, 192, 0.02));
+}
+.pixel-table tr.top-3 td {
+    background: linear-gradient(90deg, rgba(205, 127, 50, 0.1), rgba(205, 127, 50, 0.02));
+}
+
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 40px;
+    justify-content: center;
+}
+
+.nav a {
+    background: #2c3140; /* Mismo color que el select */
+    color: #88ddff;
+    padding: 14px 32px;
+    text-decoration: none;
+    text-align: center;
+    border: 1.5px solid #4a5066;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease-in-out;
+    font-size: 1.09rem;
+    font-weight: 500;
+}
+
+.nav a:hover {
+    background: #353b4e;
+    color: #fff;
+    border-color: #88ddff;
+    box-shadow: 0 4px 15px rgba(136, 221, 255, 0.2);
+    transform: translateY(-2px); /* Efecto sutil al pasar el cursor */
+}
+
+/* Estilos adicionales para consistencia */
+.tilt-card {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    border-radius: 18px;
+    border: 1px solid #3c4257;
+}
+
+.tilt-card .icon {
+    font-size: 2.1rem;
+    vertical-align: middle;
+}
+
+.pixel-table.historial-table {
+    width: 100%;
+    font-size: 0.97rem;
+    margin: 0 auto;
+    table-layout: fixed;
+    word-break: break-word;
+}
+
+.pixel-table.historial-table th {
+    background: #353b4e; /* Consistencia con la otra tabla */
+}
+
+.pixel-table.historial-table th, .pixel-table.historial-table td {
+    padding: 13px 10px; /* Un poco más de padding lateral */
+}
+
+.pixel-table.historial-table td {
+    animation: none !important;
+    text-shadow: none !important;
+}
+
+.emoji-3d {
+    filter: none;
+    text-shadow: none;
+    transition: none;
+}
